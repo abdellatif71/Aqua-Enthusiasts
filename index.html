@@ -2,6 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0ea5e9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="main_title">AquaDiagnose – Das Original für professionelle Analysen</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -911,10 +913,10 @@ ff_more_w: "Mehr als 2 x wöchentlich",
 lbl_sym_algae: "Welche Algen treten auf?",
 alg_green_thread: "Grüne Fadenalgen",
 alg_green_spot: "Grüne Punktalgen (GSA)",
-alg_cyano: "Cyanobakterien",
+alg_cyano: "Cyanobakterien (Blaualgen)",
 alg_brush: "Pinselalgen / Bartalgen (BBA)",
 alg_spirogyra: "Spirogyra",
-alg_diatoms: "Kieselalgen",
+alg_diatoms: "Kieselalgen (brauner Belag)",
 alg_glass: "Grüner Belag auf den Scheiben",
 alg_bloom: "Grüne Wasserblüte",
 lbl_sym_plants: "Pflanzenprobleme:",
@@ -989,7 +991,7 @@ alg_brush_s: "Prüfe deine CO₂-Anlage, damit sie gleichmäßig läuft. Sauge S
 
 alg_spirogyra_t: "🚨 Algen-Hilfe: Wollige Fadenalgen (Spirogyra)",
 alg_spirogyra_e: "Diese Algen bilden helle, watteartige Nester, die sich extrem schnell vermehren. Sie wachsen besonders gut, wenn zu viel Eisendünger und gleichzeitig Schmutz im Becken ist.",
-alg_spirogyra_s: "Stoppe vorerst jeglichen Eisendünger. Wickle die Watte-Nester manuell heraus und reinige deinen Filter, falls sich dort alter Schmutz angesammelt hat.",
+alg_spirogyra_s: "Stoppe vorerst jeglichen Eisendünger. Wickle die Watte-Nester manuell heraus und reinige deinen Filter, falls sich dort alter Schmutz angesammelt hat .",
 
 alg_diatoms_t: "🚨 Algen-Hilfe: Kieselalgen (brauner Belag)",
 alg_diatoms_e: "Ein brauner, schmieriger Belag, der sich in der Einlaufphase eines neuen Aquariums fast immer zeigt. Schuld daran ist oft Kieselsäure im Leitungswasser.",
@@ -1880,6 +1882,11 @@ window.onload = function() {
     calcVol();
     switchLanguage(currentLang);
 };
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js');
+}
 </script>
 </body>
 </html>
